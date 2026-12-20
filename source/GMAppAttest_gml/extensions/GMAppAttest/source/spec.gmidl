@@ -1,0 +1,37 @@
+[gml_api]
+module GMAppAttest;
+
+// The thin native layer of GMAppAttest: Apple's DeviceCheck framework, DCAppAttestService.
+//   iOS / iPadOS 14+ (the extension's minimum is 15.0) and macOS 11+. Not in the iOS simulator (isSupported is false there).
+// These functions are private. Games call the public ones (app_attest_*) in the script GMAppAttest_functions, which also
+// answers "not supported" on every other platform, keeps the count of open requests and calls every callback exactly once.
+//
+// Every asynchronous function calls its callback exactly once, a frame or more later, with one JSON text:
+//   { "success": true/false, "error": <AppAttestError>, "message": "...", "key_id": "...", "data": "<base64>",
+//     "client_data_hash": "<base64>", "platform_code": <NSError code>, "platform_domain": "..." }
+// and returns "" when the request was started, or a text that says why it was refused (the callback still comes).
+
+// {"supported": bool, "os": "ios"/"macos", "os_version": "18.2", "simulator": bool, "framework": bool}
+[global, bind = typed_gml]
+function __app_attest_native_info() : string;
+
+// Makes a new key in the Secure Enclave. data = "" ; key_id = the new key id (base64)
+[global, bind = typed_gml]
+function __app_attest_native_generate_key(callback : func) : string;
+
+// Asks Apple to certify the key. client_data_hash: base64 of the bytes to sign (normally SHA-256 of the server's challenge).
+// data = the attestation object (base64)
+[global, bind = typed_gml]
+function __app_attest_native_attest_key(key_id : string, client_data_hash : string, callback : func) : string;
+
+// Signs SHA-256 of the request with the attested key. data = the assertion object (base64)
+[global, bind = typed_gml]
+function __app_attest_native_generate_assertion(key_id : string, client_data_hash : string, callback : func) : string;
+
+// SHA-256 of the UTF-8 text, as base64 (CommonCrypto). The GML function app_attest_sha256_base64 does the same everywhere.
+[global, bind = typed_gml]
+function __app_attest_native_sha256(text : string) : string;
+
+// Results that arrive after this are dropped (their callbacks are not called; the GML side answers them as Cancelled).
+[global, finish_fn, bind = typed_gml]
+function __app_attest_native_shutdown() : unit;

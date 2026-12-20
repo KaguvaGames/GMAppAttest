@@ -1,0 +1,27 @@
+GMAppAttest: software and data of others
+========================================
+
+1. Apple's root certificates (in server/app_attest_check.mjs)
+   - Apple App Attestation Root CA, from https://www.apple.com/certificateauthority/Apple_App_Attestation_Root_CA.pem
+     SHA-256 1C:B9:82:3B:A2:8B:A6:AD:2D:33:A0:06:94:1D:E2:AE:4F:51:3E:F1:D4:E8:31:B9:F7:E0:FA:7B:62:42:C9:32
+   - Apple Root CA - G3, from https://www.apple.com/certificateauthority/AppleRootCA-G3.cer (only its SHA-256 is in the code)
+     SHA-256 63:34:3A:BF:B8:9A:6A:03:EB:B5:7E:9B:3F:5F:A7:BE:7C:4F:5C:75:6F:30:17:B3:A8:C4:88:C3:65:3E:91:79
+   Public certificates that Apple publishes so that anyone can check its signatures. Apple's Certificate Authority terms apply:
+   https://www.apple.com/certificateauthority/
+
+2. Apple's sample attestation (server/test_data/apple_sample.json)
+   From Apple's "Attestation Object Validation Guide":
+   https://developer.apple.com/documentation/devicecheck/attestation-object-validation-guide
+   Used only as test data, to show that the check gives the results Apple's guide gives. Copyright Apple Inc.
+
+3. DeviceCheck framework (macOS, iOS)
+   Part of Apple's operating systems; NOT in this repository. The extension links to it. Using App Attest means accepting Apple's
+   developer terms (Apple Developer Program License Agreement), as for any Apple app.
+
+4. ExtensionCore and the generated code (extgen, YoYo Games)
+   The scripts and C++ / Objective-C files that YoYo Games' GM-ExtensionGenerator writes (code_gen, ExtensionCore). See the
+   licence of extgen at github.com/YoYoGames.
+
+"Apple", "App Attest", "DeviceCheck", "iPhone", "iPad", "macOS", "App Store" and "TestFlight" are trademarks of Apple Inc.
+"Google Play" is a trademark of Google LLC. They are used only to say what this extension works with. Neither Apple nor Google
+made or endorses GMAppAttest.

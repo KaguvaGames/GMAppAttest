@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMAppAttest_API",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMAppAttest_API",
+  "parent":{"name":"GMAppAttest","path":"folders/GMAppAttest.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

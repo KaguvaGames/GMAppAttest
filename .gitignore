@@ -1,0 +1,7 @@
+# build trees and scratch
+**/source/out/
+_work/
+output/
+.DS_Store
+__pycache__/
+server/app_attest_keys.json*
