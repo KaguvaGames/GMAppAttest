@@ -29,7 +29,7 @@ and the example server.
 
 | Platform | What works |
 |---|---|
-| iOS / iPadOS 15 or later, real devices | App Attest (DeviceCheck framework) |
+| iOS / iPadOS 15 or later, real devices | App Attest (DeviceCheck framework). Tested on an iPhone 13 |
 | macOS 11 or later | App Attest, on Macs where the system offers it (`app_attest_is_supported()`). It worked on an Apple silicon Mac mini, in YoYo's own runner |
 | iOS simulator | no App Attest (Apple's limit): calls answer `Unsupported` |
 | Windows, Linux, Android, HTML5, consoles | calls answer `Unsupported`. On Android use Google Play Integrity: YoYo Games' [GMEXT-GooglePlayIntegrity](https://github.com/YoYoGames/GMEXT-GooglePlayIntegrity) |
@@ -40,6 +40,8 @@ On 2026-12-20, GameMaker runtime 2024.14.4.268.
 
 | Where | Checks | What ran |
 |---|---|---|
+| **iPhone 13, iOS 27.2.1** | **101 passed, 0 failed** | **real App Attest**, the same checks as on macOS. Signed with a developer team (development profile), no entitlement: Apple's development (sandbox) environment |
+| iPhone 13, the server check on what the phone made | 6 passed, 0 failed | `server/check_log.mjs`: Apple's real attestation and its sandbox receipt, counters 1 and 2, a replay and changed data refused |
 | **macOS 27.2.1 (Mac mini, Apple silicon)** | **101 passed, 0 failed** | **real App Attest**: keys, attestation by Apple's server, assertions, three requests on one key at once, cancel, 35 requests at once, errors of unknown keys and of attesting twice |
 | macOS, with the example server | 103 passed, 0 failed | the demo's whole round trip: challenge, attestation accepted by `server/server.mjs`, two signed requests rewarded |
 | macOS, the server check on what the Mac made | 6 passed, 0 failed | `server/check_log.mjs`: Apple's real attestation and receipt (production), counters, a replay and changed data refused |
@@ -51,10 +53,11 @@ On 2026-12-20, GameMaker runtime 2024.14.4.268.
 
 ### Never tried
 
-- **A real iPhone or iPad.** The iOS build compiles and runs in the simulator, which has no App Attest. A run on a device needs the
-  person's OK; the self-test makes keys there.
-- An app signed with your own team: the Mac test ran in YoYo's runner (YoYo's team id), so the app id was theirs. The development
-  environment (Apple's sandbox servers) was never reached: the runner is a distributed app and got production keys.
+- An iPad, and an iPhone build from TestFlight or the App Store (production keys on iOS). Production keys were tried on macOS only.
+- An iPhone build with the entitlement option on (it is written into the Xcode project, but that build was never installed).
+- A Mac game signed with your own team: the Mac test ran in YoYo's runner (YoYo's team id), so the app id was theirs, and it got
+  production keys; the development environment was tried on the iPhone only.
+- The example server reached from a phone: on the iPhone the server check ran afterwards on the phone's log.
 - Apple's fraud-metric service (receipt refresh, `data.appattest.apple.com`): only against a pretend server, as it needs a developer
   account's DeviceCheck key.
 - An Intel Mac, macOS 11-13, iOS 15-17. (tvOS and visionOS have App Attest too, but the extension is not built for them.)

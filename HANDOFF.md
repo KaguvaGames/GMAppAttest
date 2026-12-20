@@ -47,8 +47,16 @@ The round trip on 2026-12-20: the example server ran on the laptop (`HOST=127.0.
   - `is_callable(5)` can be true (a script index), so the "callback is not a function" test uses a struct.
 - macOS bash 3.2 with `set -u`: an empty array `"${A[@]}"` is an error; use `${A[@]+"${A[@]}"}`.
 
+## The iPhone run (2026-12-20)
+
+With the person's standing OK for test apps: the Mac mini's phone tools built `com.kaguva.gmappattest` (`~/tools/ios_app.sh
+GMAppAttest GMAppAttest`, from a copy in `~/iosdev/src/GMAppAttest`), signed it with the development profile (`~/tools/IosSign.app`)
+and ran it with `~/tools/ios_phone.sh GMAppAttest GMAppAttest gmappattest_autotest_log.txt -`, which uninstalls it afterwards.
+101/0; `check_log.mjs --app-id <team id>.com.kaguva.gmappattest` passed on the phone's attestation (development environment,
+sandbox receipt). `screen_save` on the phone saved only a slice of the screen; the demo itself draws correctly (simulator picture).
+
 ## Open
 
-- A real iPhone / iPad run (needs the person's OK). `tools/mac/ios_build.sh device` builds an unsigned app for it.
-- A game signed with its own team on macOS; the development environment.
+- iPad; TestFlight / App Store builds (production on iOS); an iPhone build with the entitlement option on.
+- A game signed with its own team on macOS.
 - Apple's real fraud-metric endpoint (needs a DeviceCheck key).
