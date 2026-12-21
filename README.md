@@ -83,3 +83,8 @@ variable `GMAPPATTEST_SERVER` on a desktop) to use the example server.
 
 [HANDOFF.md](HANDOFF.md) is for whoever works on the extension. Licence: [LICENSE](LICENSE),
 [LICENSE-THIRD-PARTY.txt](LICENSE-THIRD-PARTY.txt).
+
+## Support
+
+GMAppAttest is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
