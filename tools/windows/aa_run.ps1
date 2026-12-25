@@ -1,6 +1,6 @@
 # Builds the GMAppAttest demo with Igor and runs its autotest (GMAPPATTEST_AUTOTEST=1). Must run in the desktop session
 # (see aa_task.ps1). Usage: aa_run.ps1 -Root <repo folder> -Work <scratch folder>
-param([string]$Root = (Resolve-Path "$PSScriptRoot\..\..").Path, [string]$Work = 'C:\lxt\aa\work')
+param([string]$Root = (Resolve-Path "$PSScriptRoot\..\..").Path, [string]$Work = "$(if ($env:GM_WIN_WORK) { $env:GM_WIN_WORK } else { 'C:\gmwork' })\aa\work")
 $ErrorActionPreference = 'Continue'
 $proj = "$Root\source\GMAppAttest_gml\GMAppAttest.yyp"
 $out = "$Work\out"

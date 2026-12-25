@@ -1,7 +1,7 @@
 # Starts a headless Edge with DevTools on a port, in the logged-in desktop session: one started straight from SSH runs in
 # session 0 and gets no graphics card. Waits until that Edge is closed (tools/web/aa_cdp.mjs does it), then cleans up.
-param([int]$Port, [string]$Flags = '', [int]$Limit = 900)
-$task = "gmx_gmappattest_edge_$Port"; $profileDir = "C:\lxt\aa\edge_$Port"
+param([int]$Port, [string]$Work = "$(if ($env:GM_WIN_WORK) { $env:GM_WIN_WORK } else { 'C:\gmwork' })\aa", [string]$Flags = '', [int]$Limit = 900)
+$task = "gmx_gmappattest_edge_$Port"; $profileDir = "$Work\edge_$Port"
 $exe = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 $a = New-ScheduledTaskAction -Execute $exe -Argument "--headless=new --remote-debugging-port=$Port --user-data-dir=$profileDir --no-first-run --mute-audio --window-size=1280,720 $Flags about:blank"
 $p = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive

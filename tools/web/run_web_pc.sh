@@ -1,18 +1,20 @@
 #!/bin/bash
 # Builds the demo for HTML5 on the Windows PC and runs the self-test in an Edge there. Leaves the pictures and the console here.
 #     bash tools/web/run_web_pc.sh <output folder>
-ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; O="${1:-$ROOT/_work/web}"; PORT=$((20000 + RANDOM % 10000)); DP=$((PORT + 10000)); W='C:\lxt\aa\web'
+WORK="${GM_WIN_WORK:-C:\\gmwork}"; WORK_FWD="${WORK//\\//}"   # work folder on the Windows PC (C:\gmwork unless GM_WIN_WORK is set)
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; O="${1:-$ROOT/_work/web}"; PORT=$((20000 + RANDOM % 10000)); DP=$((PORT + 10000)); W="$WORK\\aa\\web"
+# build_html5.ps1 comes from a GameNetworkingSockets checkout beside this repo ($ROOT/../GameNetworkingSockets).
 PS="powershell -NoProfile -ExecutionPolicy Bypass"
 rm -rf "$O"; mkdir -p "$O"
 ssh windowspc "(if exist $W rmdir /s /q $W) & mkdir $W\\src" >/dev/null 2>&1
 tar cf - -C "$ROOT/source" --exclude=out --exclude=third_party --exclude='*.zip' GMAppAttest_gml | ssh windowspc "cd /d $W\\src && tar xmf -" 2>/dev/null
-scp -q "$ROOT/tools/windows/aa_edge.ps1" "$ROOT/tools/windows/aa_serve.ps1" "$ROOT/../GameNetworkingSockets/tools/html5_check/build_html5.ps1" windowspc:C:/lxt/aa/ 2>/dev/null
-ssh windowspc "$PS -File C:\\lxt\\aa\\build_html5.ps1 -Project $W\\src\\GMAppAttest_gml\\GMAppAttest.yyp -Out $W & mkdir $W\\site & cd /d $W\\site & tar xf ..\\out\\game.zip & dir /b" 2>/dev/null
-scp -q windowspc:C:/lxt/aa/web/build.log "$O/" 2>/dev/null
-ssh windowspc "$PS -File C:\\lxt\\aa\\aa_serve.ps1 -Root $W\\site -Port $PORT" > "$O/serve.log" 2>/dev/null </dev/null &
+scp -q "$ROOT/tools/windows/aa_edge.ps1" "$ROOT/tools/windows/aa_serve.ps1" "$ROOT/../GameNetworkingSockets/tools/html5_check/build_html5.ps1" windowspc:$WORK_FWD/aa/ 2>/dev/null
+ssh windowspc "$PS -File $WORK\\aa\\build_html5.ps1 -Project $W\\src\\GMAppAttest_gml\\GMAppAttest.yyp -Out $W & mkdir $W\\site & cd /d $W\\site & tar xf ..\\out\\game.zip & dir /b" 2>/dev/null
+scp -q windowspc:$WORK_FWD/aa/web/build.log "$O/" 2>/dev/null
+ssh windowspc "$PS -File $WORK\\aa\\aa_serve.ps1 -Root $W\\site -Port $PORT" > "$O/serve.log" 2>/dev/null </dev/null &
 SERVER=$!
 for _ in $(seq 60); do grep -q serving "$O/serve.log" && break; kill -0 $SERVER 2>/dev/null || { echo "the server did not start"; grep -i error "$O/build.log" | head; exit 1; }; sleep 0.5; done
-ssh -o BatchMode=yes -L $DP:127.0.0.1:$DP windowspc "$PS -File C:\\lxt\\aa\\aa_edge.ps1 -Port $DP -Limit 400" > "$O/edge.log" 2>/dev/null </dev/null &
+ssh -o BatchMode=yes -L $DP:127.0.0.1:$DP windowspc "$PS -File $WORK\\aa\\aa_edge.ps1 -Port $DP -Work $WORK\\aa -Limit 400" > "$O/edge.log" 2>/dev/null </dev/null &
 TUNNEL=$!
 EDGE_PORT=$DP node "$ROOT/tools/web/aa_cdp.mjs" "http://localhost:$PORT/index.html?autotest=1" "$O" "$ROOT/tools/web/plan_autotest.json"
 for _ in $(seq 30); do kill -0 $TUNNEL 2>/dev/null || break; sleep 1; done
