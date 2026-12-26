@@ -25,6 +25,19 @@ app_attest_generate_assertion(app_attest_key_load(), request_text, function(_r) 
 **[Guide](docs/GUIDE.md)**: how App Attest works, setup, every function, the server, problems. **[Server](server/README.md)**: the check
 and the example server.
 
+## When to use it
+
+**A good choice for:**
+
+- iPhone games with their own server that must refuse rewards or scores sent by a script or a changed copy of the game.
+- Checking on your server without extra packages: a server example in Node comes with it.
+
+**Better with something else:**
+
+- Android games: use Google Play Integrity, for which YoYo has the extension GMEXT-GooglePlayIntegrity.
+- Games without a server of their own: the proof must be checked there, so this extension alone protects nothing.
+- Games where cheating only affects the player's own progress: leave it out and save the work.
+
 ## Platforms
 
 | Platform | What works |
