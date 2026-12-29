@@ -9,7 +9,7 @@
   "androidPermissions": [],
   "androidProps": false,
   "androidsourcedir": "",
-  "author": "Kaguva Games",
+  "author": "Kaguva",
   "classname": "GMAppAttest",
   "copyToTargets": 6,
   "description": "For use with Apple's App Attest service (DeviceCheck): device keys, attestation and assertions on iOS and macOS. Not made or endorsed by Apple.",

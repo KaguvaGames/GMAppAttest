@@ -65,7 +65,7 @@ d = {
     "$GMExtension": "", "%Name": N, "androidactivityinject": None, "androidclassname": "",
     "androidcodeinjection": "", "androidinject": None, "androidmanifestinject": None,
     "androidPermissions": [], "androidProps": False,
-    "androidsourcedir": "", "author": "Kaguva Games", "classname": N, "copyToTargets": APPLE,
+    "androidsourcedir": "", "author": "Kaguva", "classname": N, "copyToTargets": APPLE,
     "description": "For use with Apple's App Attest service (DeviceCheck): device keys, attestation and assertions on iOS and macOS. "
                    "Not made or endorsed by Apple.",
     "exportToGame": True, "extensionVersion": "1.0.0",
